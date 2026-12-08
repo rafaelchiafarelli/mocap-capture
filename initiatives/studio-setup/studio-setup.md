@@ -27,17 +27,10 @@ performance take.
    one recording location is expected, so **calibration is per location and per
    session**, and recalibrating must be cheap and routine. Exact positions,
    heights and aim are still the manual task cameras/1.
-2. **Board: decided.** FreeMoCap's **"5x3 Charuco"** (the only other board
-   FreeMoCap 1.8.2 supports is 7x5): 5 × 3 squares, `DICT_4X4_250`,
-   **square 200 mm, marker 160 mm**, printed on **A0 landscape at 100 %**,
-   mounted on a rigid, flat, matte backing (5 mm foam board or 3 mm ACM).
-   Print file: `/mnt/g/mocap-studio-downloads/calibration/charuco-5x3-200mm-A0.pdf`
-   (with a 100 mm scale bar to check the print). After printing, a caliper
-   measurement of a square goes into `measured_square_length_mm`.
-   Why 5x3/200 mm: the tablets stream a soft 1600×1200 image, and the far
-   corner of the volume is ~4 m away, so the squares must be large. A synthetic
-   detection test (blur, noise, 0–30 % tilt) found all 8 corners from ~40 to
-   ~80 px per square. board/2 confirms it with real tablet frames.
+2. **Board: decided.** FreeMoCap's **"5x3 Charuco"**, `DICT_4X4_250`, **55 mm
+   squares on A4** (changed 2026-10-12 from A0 at 200 mm, which couldn't be
+   printed: `mocap-studio/DEPENDENCIES.md`). Declared in baseline board/1 (moved
+   there 2026-10-12 for the MVP calibration take).
 3. **Face and hand cameras: partly open.** Hand cameras are **TBD**: their tasks
    wait. A face camera is likely, but whether it's fixed in the room or worn is
    still being researched by Rafael. Plan the room calibration for the four body
